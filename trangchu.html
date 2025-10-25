@@ -1,0 +1,81 @@
+<div class="welcome-page">
+    <div class="welcome-box">
+        <i class="bi bi-house-door-fill welcome-icon"></i>
+        <h1>Chào mừng đến với <strong>SSB 1.0</strong></h1>
+        <p>Chọn menu bên trái để bắt đầu quản lý học sinh, phụ huynh, lịch trình và các chức năng khác.</p>
+        <button class="btn btn-primary btn-start" onclick="alert('Hãy chọn menu bên trái để bắt đầu!')">
+            Chọn menu bên trái để bắt đầu
+        </button>
+    </div>
+</div>
+
+<style>
+    /* Wrapper chiếm toàn bộ #content */
+    .welcome-page {
+        width: 100%;
+        height: 100%; /* chiếm full height container */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #e0f0ff 0%, #ffffff 100%);
+    }
+
+    /* Box chính */
+    .welcome-box {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 50px 40px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .welcome-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+
+    /* Typography */
+    .welcome-box h1 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+        color: #0d6efd;
+    }
+    .welcome-box p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        color: #555;
+    }
+
+    /* Icon */
+    .welcome-icon {
+        font-size: 120px;
+        color: #0d6efd;
+        margin-bottom: 25px;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    /* Button */
+    .btn-start {
+        font-size: 1.1rem;
+        padding: 12px 25px;
+        border-radius: 50px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-start:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px){
+        .welcome-box h1 { font-size: 2.2rem; }
+        .welcome-icon { font-size: 90px; }
+        .welcome-box { padding: 30px 20px; }
+    }
+</style>

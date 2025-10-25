@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phụ huynh - SSB 1.0</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .container { padding-top:10px; padding-bottom:10px; }
+        .table-wrapper { background:white; padding:20px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+        #searchInput { max-width:300px; margin-bottom:15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="mb-4">Quản lý phụ huynh</h2>
+    <button class="btn btn-primary mb-3"  data-bs-toggle="modal" data-bs-target="#parentModal">
+        <i class="bi bi-plus-circle"></i> Thêm phụ huynh
+    </button>
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm theo tên hoặc SĐT">
+    <div class="table-wrapper mt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+            <tr>
+                <th>Mã PH</th>
+                <th>Họ tên</th>
+                <th>Số điện thoại</th>
+                <th>Email</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody id="parentTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="parentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm / Sửa phụ huynh</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="parentForm" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Họ tên</label>
+                        <input type="text" class="form-control" id="parentName" placeholder="Họ tên" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" class="form-control" id="parentPhone" placeholder="SĐT" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="parentEmail" placeholder="Email">
+                    </div>
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-success">Lưu</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div >
+
+</body>
+</html>
+

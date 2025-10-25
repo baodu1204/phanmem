@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSB 1.0 - Đăng nhập hệ thống xe đưa đón</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin:0; padding:0; font-family:'Inter',sans-serif; }
+
+        body {
+          background: linear-gradient(135deg, #e0f0ff, #ffffff);
+          height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .login-container {
+          width: 900px;
+          max-width: 95%;
+          display: flex;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+          background: white;
+        }
+
+        /* Intro section */
+        .intro {
+          flex:1;
+          background: linear-gradient(180deg, #0061ff 0%, #00d4ff 100%);
+          color:white;
+          padding: 50px 40px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .intro h1 {
+          font-size:2.5rem;
+          font-weight:700;
+          margin-bottom:20px;
+        }
+        .intro p {
+          font-size:1rem;
+          line-height:1.6;
+          opacity:0.9;
+        }
+
+        /* Form section */
+        .form {
+          flex:1;
+          background:white;
+          padding:60px 40px;
+          display:flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .form h2 {
+          color:#0061ff;
+          font-size:2rem;
+          font-weight:700;
+          margin-bottom:30px;
+          text-align:center;
+        }
+        .input-group {
+          display: flex;
+          flex-direction: column;
+          margin-bottom: 20px;
+        }
+        .input-group label {
+          margin-bottom:6px;
+          font-weight:500;
+          color: #333;
+        }
+        .input-group input,
+        .input-group select {
+          padding:12px 15px;
+          border-radius:10px;
+          border:1px solid #ccc;
+          outline:none;
+          font-size:1rem;
+          transition: all 0.3s ease;
+        }
+        .input-group input:focus,
+        .input-group select:focus {
+          border-color:#0061ff;
+          box-shadow: 0 0 8px rgba(0,97,255,0.2);
+        }
+
+        button {
+          width: 100%;
+          padding: 12px;
+          border:none;
+          border-radius:10px;
+          background: #0061ff;
+          color:white;
+          font-size:1.1rem;
+          font-weight:600;
+          cursor:pointer;
+          transition: all 0.3s ease;
+          margin-top:10px;
+        }
+        button:hover {
+          background:#004cd3;
+          transform: translateY(-2px);
+        }
+
+        .footer {
+          text-align:center;
+          margin-top:25px;
+          color:#888;
+          font-size:0.9rem;
+        }
+
+        @media(max-width: 850px){
+          .login-container { flex-direction: column; }
+          .intro, .form { width:100%; padding:40px 30px; text-align:center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="intro">
+        <h1>SSB 1.0</h1>
+        <p>Quản lý xe đưa đón học sinh thông minh, giúp nhà trường, phụ huynh và tài xế giám sát hành trình theo thời gian thực, đảm bảo <strong>an toàn</strong> và <strong>đúng giờ</strong>.</p>
+        <p>Đơn giản, hiện đại, tối ưu trải nghiệm người dùng.</p>
+    </div>
+
+    <div class="form">
+        <h2>Đăng nhập</h2>
+        <form onsubmit="return handleLogin(event)">
+            <div class="input-group">
+                <label for="username">Tên đăng nhập</label>
+                <input type="text" id="username" placeholder="Nhập tên đăng nhập" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+            </div>
+
+            <div class="input-group">
+                <label for="role">Chọn vai trò</label>
+                <select id="role" required>
+                    <option value="" disabled selected>-- Chọn vai trò --</option>
+                    <option value="quanly">Quản lý</option>
+                    <option value="taixe">Tài xế</option>
+                    <option value="phuhuynh">Phụ huynh</option>
+                </select>
+            </div>
+
+            <button type="submit">Đăng nhập</button>
+            <div class="footer">© 2025 Smart School Bus – SSB 1.0</div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function handleLogin(e){
+      e.preventDefault();
+      const role = document.getElementById('role').value;
+      if(!role){ alert('Vui lòng chọn vai trò!'); return false;}
+      if(role==='quanly'){ window.location.href='quanly.html'; }
+      else if(role==='taixe'){ window.location.href='taixe.html'; }
+      else if(role==='phuhuynh'){ window.location.href='phuhuynh.html'; }
+    }
+</script>
+
+</body>
+</html>
